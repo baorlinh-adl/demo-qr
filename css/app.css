@@ -1,74 +1,96 @@
 /* =========================================================
-   NHÀ KHÁCH QUÂN NHÂN – APP CSS (gộp, đã sửa lỗi SVG)
+   NHÀ KHÁCH QUÂN NHÂN – APP CSS (tone đỏ đồng bộ background)
    ========================================================= */
 
 @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap');
 
 :root{
-  --bg: #f6f8f7;
+  --bg: #fdf3f2;
   --bg-elev: #ffffff;
-  --bg-soft: #eef3ef;
-  --ink: #14201a;
-  --ink-soft: #4a5a52;
-  --ink-mute: #7a8a82;
-  --line: #dbe5df;
-  --primary: #1f6f4a;
-  --primary-strong: #145236;
-  --primary-soft: #e3f2ea;
-  --gold: #b8891a;
-  --gold-soft: #fbf3dc;
-  --danger: #b3261e;
-  --danger-soft: #fdecea;
-  --shadow-sm: 0 1px 2px rgba(16,32,24,.06), 0 2px 6px rgba(16,32,24,.06);
-  --shadow-md: 0 6px 18px rgba(16,32,24,.10);
-  --shadow-lg: 0 18px 48px rgba(16,32,24,.16);
+  --bg-soft: #f7e9e8;
+  --ink: #2d1416;
+  --ink-soft: #6a3b3f;
+  --ink-mute: #9c5c60;
+  --line: #e8c2c5;
+  --primary: #a31621;
+  --primary-strong: #7a1018;
+  --primary-soft: #fbe7e8;
+  --gold: #e8b55b;
+  --gold-soft: #fdf3e3;
+  --danger: #8e141b;
+  --danger-soft: #fbe7e8;
+  --shadow-sm: 0 1px 2px rgba(42,8,10,.08), 0 2px 6px rgba(42,8,10,.08);
+  --shadow-md: 0 6px 18px rgba(42,8,10,.10);
+  --shadow-lg: 0 18px 48px rgba(42,8,10,.16);
   --radius-sm: 10px;
   --radius-md: 16px;
   --radius-lg: 22px;
   --radius-pill: 999px;
-  --ring: 0 0 0 4px rgba(31,111,74,.18);
+  --ring: 0 0 0 4px rgba(163,22,33,.18);
   --t-fast: 160ms cubic-bezier(.2,.7,.3,1);
   --t-med: 260ms cubic-bezier(.2,.7,.3,1);
+  /* nền ảnh đỏ */
+  --bg-veil-top: rgba(46,3,6,.12);
+  --bg-veil-bottom: rgba(34,2,4,.42);
+  --on-bg: #fff0e6;
+  --on-bg-soft: rgba(255,236,224,.9);
+  --on-bg-gold: #ffd77a;
+  --on-bg-shadow: 0 2px 12px rgba(42,2,4,.6);
 }
 
 [data-theme="dark"]{
-  --bg: #0e1512;
-  --bg-elev: #16201b;
-  --bg-soft: #1d2a23;
-  --ink: #eaf3ee;
-  --ink-soft: #b7c6be;
-  --ink-mute: #8a9a92;
-  --line: #273830;
-  --primary: #4cc38a;
-  --primary-strong: #2f9e6c;
-  --primary-soft: #1d3328;
-  --gold: #e6c65c;
-  --gold-soft: #2a2617;
-  --danger: #ff6b5e;
-  --danger-soft: #3a1c19;
-  --shadow-sm: 0 1px 2px rgba(0,0,0,.4);
+  --bg: #2a0d0e;
+  --bg-elev: #331416;
+  --bg-soft: #40191c;
+  --ink: #ffe8e4;
+  --ink-soft: #d9a7aa;
+  --ink-mute: #b27a7d;
+  --line: #5a2b2e;
+  --primary: #ff6b6b;
+  --primary-strong: #ff8a8a;
+  --primary-soft: #4a1f23;
+  --gold: #ffcf7a;
+  --gold-soft: #3a251c;
+  --danger: #ff6b6b;
+  --danger-soft: #4a1f23;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.45);
   --shadow-md: 0 8px 24px rgba(0,0,0,.5);
   --shadow-lg: 0 24px 60px rgba(0,0,0,.6);
-  --ring: 0 0 0 4px rgba(76,195,138,.22);
+  --ring: 0 0 0 4px rgba(255,107,107,.22);
+  --bg-veil-top: rgba(10,1,2,.46);
+  --bg-veil-bottom: rgba(6,0,1,.68);
+  --on-bg: #ffe8e4;
+  --on-bg-soft: rgba(255,232,228,.9);
+  --on-bg-gold: #ffd77a;
+  --on-bg-shadow: 0 2px 12px rgba(0,0,0,.75);
 }
 
-*,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
-html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
-
+*,*, *::before, *::after{ box-sizing:border-box; margin:0; padding:0; }
+html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; background:#7a070c; }
 body{
   font-family:'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
-  background: var(--bg);
+  position:relative; isolation:isolate;
+  background:transparent;
   color: var(--ink);
   line-height:1.65;
   font-size:16px;
   min-height:100vh;
   display:flex;
   flex-direction:column;
-  transition: background var(--t-med), color var(--t-med);
-  background-image:
-    radial-gradient(1200px 600px at 10% -10%, color-mix(in oklab, var(--primary) 12%, transparent), transparent 60%),
-    radial-gradient(900px 500px at 110% 10%, color-mix(in oklab, var(--gold) 10%, transparent), transparent 60%);
-  background-attachment: fixed;
+  transition: color var(--t-med);
+}
+/* Nền ảnh đỏ: lớp ảnh cố định + lớp phủ tối để chữ nổi rõ */
+body::before{
+  content:'';
+  position:fixed; inset:0; z-index:-2;
+  background:#7a070c url("../assets/img/background.jpg") center/cover no-repeat;
+  pointer-events:none;
+}
+body::after{
+  content:'';
+  position:fixed; inset:0; z-index:-1;
+  background:linear-gradient(180deg, var(--bg-veil-top), var(--bg-veil-bottom));
+  pointer-events:none;
 }
 
 a{ color:var(--primary); text-decoration:none; }
@@ -133,13 +155,13 @@ svg{ width: 20px; height: 20px; flex-shrink: 0; display: block; }
 /* ===== BREADCRUMB ===== */
 .crumbs{
   display:flex; align-items:center; gap:6px; flex-wrap:wrap;
-  font-size:13px; color:var(--ink-mute);
-  margin-bottom:14px;
+  font-size:13px; color:var(--on-bg-soft);
+  margin-bottom:14px; text-shadow:var(--on-bg-shadow);
 }
-.crumbs a{ color:var(--ink-mute); }
-.crumbs a:hover{ color:var(--primary); }
-.crumbs span.sep{ opacity:.5; }
-.crumbs strong{ color:var(--primary); font-weight:700; }
+.crumbs a{ color:var(--on-bg-soft); }
+.crumbs a:hover{ color:var(--on-bg-gold); }
+.crumbs span.sep{ opacity:.65; }
+.crumbs strong{ color:var(--on-bg-gold); font-weight:700; }
 
 /* ===== FOOTER ===== */
 .footer{
@@ -403,7 +425,7 @@ svg{ width: 20px; height: 20px; flex-shrink: 0; display: block; }
 
 .search-empty{
   display:none; text-align:center; padding:30px 16px;
-  color:var(--ink-mute); font-size:14px;
+  color:var(--on-bg-soft); font-size:14px; text-shadow:var(--on-bg-shadow);
 }
 .search-empty.show{ display:block; }
 
@@ -452,8 +474,8 @@ svg{ width: 20px; height: 20px; flex-shrink: 0; display: block; }
   color:#fff; box-shadow:var(--shadow-md);
 }
 .page-title__icon svg{ width:28px; height:28px; }
-.page-title h1{ font-size:clamp(20px, 3vw, 26px); font-weight:800; letter-spacing:-.3px; line-height:1.2; }
-.page-title p{ color:var(--ink-soft); font-size:13.5px; margin-top:2px; }
+.page-title h1{ font-size:clamp(20px, 3vw, 26px); font-weight:800; letter-spacing:-.3px; line-height:1.2; color:var(--on-bg); text-shadow:var(--on-bg-shadow); }
+.page-title p{ color:var(--on-bg-soft); font-size:13.5px; margin-top:2px; text-shadow:var(--on-bg-shadow); }
 
 /* ===== RESPONSIVE ===== */
 @media (max-width: 720px){
@@ -472,6 +494,9 @@ svg{ width: 20px; height: 20px; flex-shrink: 0; display: block; }
 @media print{
   .topbar, .to-top, .footer, .search, .page-top, .crumbs{ display:none !important; }
   body{ background:#fff; color:#000; }
+  body::before, body::after{ display:none !important; }
+  html{ background:#fff; }
+  .page-title h1, .page-title p, .search-empty{ color:#000 !important; text-shadow:none !important; }
   .card{ box-shadow:none; border-color:#999; break-inside:avoid; }
 }
 
